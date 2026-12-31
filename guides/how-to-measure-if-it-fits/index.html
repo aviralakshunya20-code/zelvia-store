@@ -25,11 +25,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#4F46E5">
-  <title>How to Measure If It Fits (2D Clearance & Packaging Guide) | Mezur Guide</title>
-  <meta name="description" content="Learn the mathematics behind 2D clearance checking, 90-degree orientation rotation rules, and recommended margin buffers for boxes, drawers, and packaging.">
+  <title>How to Measure If It Fits: Boxes, Drawers, Doors &amp; Parcels | OnlineMeasurer</title>
+  <meta name="description" content="Five steps to check if furniture, a parcel or a bag will fit: where to measure, how much gap to leave, and how to check the way in. With worked examples.">
   <link rel="canonical" href="https://www.onlinemeasurer.com/guides/how-to-measure-if-it-fits/">
-  <meta property="og:title" content="How to Measure If It Fits (2D Clearance & Packaging Guide)">
-  <meta property="og:description" content="Understand 2D dimension checking, safety margins, and rotation math to avoid packaging mistakes.">
+  <meta property="og:title" content="How to Measure If It Fits: Boxes, Drawers, Doors &amp; Parcels">
+  <meta property="og:description" content="Five steps to check if furniture, a parcel or a bag will fit: where to measure, how much gap to leave, and how to check the way in. With worked examples.">
   <meta property="og:url" content="https://www.onlinemeasurer.com/guides/how-to-measure-if-it-fits/">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://www.onlinemeasurer.com/assets/og-image.png">
@@ -40,67 +40,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/components.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.onlinemeasurer.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Guides",
-            "item": "https://www.onlinemeasurer.com/guides/how-to-measure-if-it-fits/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "How to Measure If It Fits",
-            "item": "https://www.onlinemeasurer.com/guides/how-to-measure-if-it-fits/"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does the 2D Fit Checker account for depth (height)?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The 2D Fit Checker evaluates cross-sectional footprint (width × height). For 3D items, verify depth separately by running the shortest side against your container's depth limit."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does \"Direct fit with extra space\" mean?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It means the item fits in its normal unrotated orientation, and there is surplus space remaining beyond your safety margin."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can objects fit diagonally?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Rigid rectangular objects cannot simply be tipped diagonally without exceeding the container's opposite corner boundaries unless the object is flexible (like clothing) or very thin. The 2D Fit Checker evaluates safe orthogonal (0° and 90°) orientations."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="../../css/tools.css">
   <meta name="google-adsense-account" content="ca-pub-4972530077719727">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4972530077719727" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.onlinemeasurer.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.onlinemeasurer.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to measure if it fits", "item": "https://www.onlinemeasurer.com/guides/how-to-measure-if-it-fits/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I measure the inside or the outside of a box?", "acceptedAnswer": {"@type": "Answer", "text": "The inside. Sellers often list outer sizes, and the walls of a strong double-wall box can take away more than a centimetre in each direction."}}, {"@type": "Question", "name": "Can something fit diagonally?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes a thin item, such as a poster tube, fits from corner to corner when it does not fit straight. The fit checker does not count this, because it depends on thickness as well as length."}}, {"@type": "Question", "name": "How much space should I leave for a fridge or washing machine?", "acceptedAnswer": {"@type": "Answer", "text": "Follow the maker's manual. Appliances need air gaps and room for pipes or doors, and the figure is different for every model."}}, {"@type": "Question", "name": "Will a sofa go through my door?", "acceptedAnswer": {"@type": "Answer", "text": "Measure the clear opening with the door fully open. Compare it with the sofa's height and depth, not its length, because a sofa usually goes through on its end or its back."}}]}]}
+  </script>
 </head>
 <body>
   <!-- Header Nav -->
@@ -116,169 +61,69 @@
         <a href="/actual-size/" class="nav-link">Actual Size</a>
         <a href="/fit-checker/" class="nav-link">Fit Checker</a>
         <a href="/play/" class="nav-link">Game</a>
-        <a href="/guides/calibrate-online-ruler/" class="nav-link active" aria-current="page">Guides</a>
+        <a href="/guides/" class="nav-link active">Guides</a>
       </nav>
     </div>
   </header>
 
-  <article class="content-page">
-    <header class="article-header">
-      <h1>How to Check Clearance and Fit Before You Pack or Buy</h1>
-      <div class="article-meta">
-        <span>Published: October 2026</span>
-        <span>&middot;</span>
-        <span>Reading Time: 5 mins</span>
-        <span>&middot;</span>
-        <span>Topic: 2D Clearance & Fit Computation</span>
-      </div>
-    </header>
+<main class="content-page">
+  <header class="article-header">
+    <h1>How to Measure If Something Will Fit</h1>
+    <div class="article-meta"><span>Updated: December 2026</span></div>
+  </header>
+  <div class="article-body">
+    <p>Most "it doesn't fit" surprises come from three mistakes: measuring the outside of a box, forgetting padding, and forgetting the way in. This guide covers all three. When you have your numbers, the <a href="/fit-checker/">fit checker</a> does the comparison.</p>
 
-    <!-- Top Ad Slot (Phase D) -->
-    <div class="ad-slot-wrapper">
-      <div class="ad-slot slot-leaderboard" id="ad-guide-top">
+    <h2>Step 1: Measure the item at its widest points</h2>
+    <ul>
+      <li>Include handles, wheels, plugs, knobs and feet. A suitcase sold as "55 cm" may be the shell only.</li>
+      <li>Write down three numbers: length, width, height. The order does not matter for the fit checker.</li>
+      <li>Measure wrapped items after wrapping. Bubble wrap adds up on both sides.</li>
+    </ul>
+    <h2>Step 2: Measure the space at its narrowest points</h2>
+    <ul>
+      <li><strong>Boxes:</strong> measure inside, from wall to wall, and the height up to where the flaps close.</li>
+      <li><strong>Drawers:</strong> measure between the runners, and check the height under the frame above.</li>
+      <li><strong>Alcoves and gaps between walls:</strong> measure at the top, middle and bottom, front and back. Walls are rarely straight. Use the smallest number, and remember the skirting board.</li>
+      <li><strong>Bags:</strong> measure empty and lying flat. A full bag bulges and loses length.</li>
+    </ul>
+    <h2>Step 3: Add spare room</h2>
+    <p>An item that is exactly as wide as its box will jam. These are sensible starting points for home use.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Situation</th><th>Gap on each side</th><th>Total to enter in the fit checker</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Papers in an envelope</td><td>3–5 mm</td><td>5–10 mm</td><td>Corners stay flat</td></tr>
+<tr><td>Tray in a drawer</td><td>8–10 mm</td><td>15–20 mm</td><td>Fingers can lift it out</td></tr>
+<tr><td>Laptop in a sleeve</td><td>5–10 mm</td><td>10–20 mm</td><td>Zip and padding</td></tr>
+<tr><td>Fragile parcel</td><td>20–25 mm</td><td>40–50 mm</td><td>Cushioning on all sides</td></tr>
+<tr><td>Furniture in an alcove</td><td>25 mm or more</td><td>50 mm or more</td><td>Uneven walls and skirting</td></tr>
+</tbody></table></div>
+    <h2>Step 4: Try every way round</h2>
+    <p>A box has three sides, so it can sit in six straight positions. You do not need to test them one by one. Sort both sets of numbers from smallest to largest and compare them in order.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th></th><th>Shortest</th><th>Middle</th><th>Longest</th></tr></thead><tbody>
+<tr><td>Shoe box</td><td>12 cm</td><td>20 cm</td><td>33 cm</td></tr>
+<tr><td>Shelf space</td><td>15 cm</td><td>30 cm</td><td>35 cm</td></tr>
+<tr><td>Result</td><td>3 cm spare</td><td>10 cm spare</td><td>2 cm spare</td></tr>
+</tbody></table></div>
+    <p>Every column has room, so it fits. If even one column is short, no straight position will work.</p>
+    <h2>Step 5: Check the way in</h2>
+    <p>A wardrobe can fit a bedroom and still never get there. Measure each doorway, the stairs, the lift and the tightest corner.</p>
+    <ul>
+      <li>For a door, measure the clear opening with the door fully open, not the frame.</li>
+      <li>For stairs, check the height above the steps as well as the width.</li>
+      <li>For a corner, tape the item's outline on the floor with masking tape and see whether it can turn.</li>
+      <li>Ask whether legs, doors or shelves come off. That often gives the last few centimetres.</li>
+    </ul>
+    <h2>Posting a parcel: size can cost more than weight</h2>
+    <p>Couriers often charge for the space a parcel takes. A common formula is length × width × height in centimetres, divided by 5000, which gives a "volumetric weight" in kilograms. The divisor differs between couriers, so check yours.</p>
+    <p><strong>Example:</strong> a 40 × 30 × 20 cm box is 24,000 ÷ 5000 = 4.8 kg. If the item inside weighs 2 kg, you may still pay for 4.8 kg. A box that is 10 cm shorter brings that down to 3.6 kg.</p>
+    <p>For anything larger than your screen you need a tape measure. The <a href="/guides/best-measuring-tools/">measuring tools guide</a> explains which type to buy.</p>
+    <h2>Questions people ask</h2>
+<details class="home-more"><summary>Should I measure the inside or the outside of a box?</summary><div><p>The inside. Sellers often list outer sizes, and the walls of a strong double-wall box can take away more than a centimetre in each direction.</p></div></details>
+<details class="home-more"><summary>Can something fit diagonally?</summary><div><p>Sometimes a thin item, such as a poster tube, fits from corner to corner when it does not fit straight. The fit checker does not count this, because it depends on thickness as well as length.</p></div></details>
+<details class="home-more"><summary>How much space should I leave for a fridge or washing machine?</summary><div><p>Follow the maker's manual. Appliances need air gaps and room for pipes or doors, and the figure is different for every model.</p></div></details>
+<details class="home-more"><summary>Will a sofa go through my door?</summary><div><p>Measure the clear opening with the door fully open. Compare it with the sofa's height and depth, not its length, because a sofa usually goes through on its end or its back.</p></div></details>
 
-      </div>
-    </div>
-
-    <div class="article-body">
-      <p>
-        One of the most frequent consumer headaches when ordering furniture, buying storage organizers, or shipping parcels is realizing upon arrival that an object is mere millimeters too large for its intended space. While comparing raw length and width numbers seems simple, real-world packaging demands clear boundaries for orientation rotation and physical buffer margins.
-      </p>
-
-      <h2>The Mathematical Logic of the Fit Checker</h2>
-      <p>
-        In Naapu's <a href="/fit-checker/">2D Fit Checker</a>, the calculation tests whether an inner rectangular item fits cleanly inside an outer rectangular boundary while maintaining a prescribed safety margin on all sides.
-      </p>
-      <p>
-        Formally, the check tests two spatial orientations:
-      </p>
-      <ul>
-        <li>
-          <strong>Direct (Standard) Orientation:</strong>
-          <br>
-          <code>(item.width + 2 &times; margin &le; box.width)</code> AND <code>(item.height + 2 &times; margin &le; box.height)</code>
-        </li>
-        <li>
-          <strong>Rotated (90&deg; Transposed) Orientation:</strong>
-          <br>
-          <code>(item.height + 2 &times; margin &le; box.width)</code> AND <code>(item.width + 2 &times; margin &le; box.height)</code>
-        </li>
-      </ul>
-      <p>
-        If either condition is satisfied, the item fits! If the object fits only when rotated 90 degrees, the software alerts you so you do not mistakenly discard a compatible container.
-      </p>
-
-      <!-- Mid-Article Ad Slot (Phase D) -->
-      <div class="ad-slot-wrapper">
-        <div class="ad-slot slot-banner" id="ad-guide-mid">
-  
-        </div>
-      </div>
-
-      <h2>Why Safety Margin is Non-Negotiable</h2>
-      <p>
-        A theoretical zero-clearance fit (where an item measuring 200 mm is placed in a 200 mm box) almost always fails in practice:
-      </p>
-      <ol>
-        <li><strong>Friction & Jamming:</strong> Rigid items cannot be inserted vertically into a zero-tolerance container without scratching sidewalls or getting wedged.</li>
-        <li><strong>Protective Cushioning:</strong> Fragile items shipped by courier require bubble wrap, foam pellets, or corrugated inserts. A standard layer of 10 mm bubble wrap requires at least a 20 mm to 25 mm margin on both axes.</li>
-        <li><strong>Finger Clearance:</strong> If you place a tray inside a deep desk drawer, you need space for fingertips on either side (typically 8 mm to 15 mm) to lift it back out.</li>
-        <li><strong>Manufacturing Radii:</strong> Molded plastic bins and cardboard shipping boxes possess rounded interior corners and internal folded seams that reduce practical usable volume.</li>
-      </ol>
-
-      <h2>Recommended Clearance Margins Table</h2>
-      <p>
-        The table below provides practical clearance recommendations based on typical domestic and shipping use cases:
-      </p>
-
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Storage Scenario</th>
-              <th>Recommended Margin (per side)</th>
-              <th>Total Span Added (2 &times; margin)</th>
-              <th>Primary Reason for Buffer</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Document Envelopes & Folders</td>
-              <td>5 mm</td>
-              <td>10 mm</td>
-              <td>Easy paper sliding without creasing edges</td>
-            </tr>
-            <tr>
-              <td>Desk Drawer Organizers & Trays</td>
-              <td>8 mm &ndash; 10 mm</td>
-              <td>16 mm &ndash; 20 mm</td>
-              <td>Finger grip space and drawer glide clearance</td>
-            </tr>
-            <tr>
-              <td>Laptop Sleeves & Tech Bags</td>
-              <td>10 mm &ndash; 15 mm</td>
-              <td>20 mm &ndash; 30 mm</td>
-              <td>Zipper clearance and edge bumper foam</td>
-            </tr>
-            <tr>
-              <td>Shipping Parcels (Bubble Wrapped)</td>
-              <td>20 mm &ndash; 25 mm</td>
-              <td>40 mm &ndash; 50 mm</td>
-              <td>Impact absorption and shock deceleration</td>
-            </tr>
-            <tr>
-              <td>Furniture in Wall Alcoves</td>
-              <td>25 mm &ndash; 50 mm</td>
-              <td>50 mm &ndash; 100 mm</td>
-              <td>Baseboard clearance, uneven plaster walls</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>Checking Usable Space vs Outer Box Dimensions</h2>
-      <p>
-        Always distinguish between an outer manufacturer dimension and the true interior opening:
-      </p>
-      <ul>
-        <li>Double-wall cardboard can consume 6 mm to 8 mm in wall thickness alone.</li>
-        <li>Internal hinges and lid recesses on storage trunks subtract usable height.</li>
-        <li>Measure the interior cavity with a physical tape or with our calibrated screen tool for small items.</li>
-      </ul>
-      <p>
-        For larger items, a tape measure or laser distance measure is the quickest way to get the interior size. Our <a href="/guides/best-measuring-tools/">guide to the best measuring tools</a> explains which one to use.
-      </p>
-
-      <div class="guide-cta">
-        <h3>Will your object fit?</h3>
-        <p>Input your container and item measurements directly into our live visual calculator.</p>
-        <a href="/fit-checker/" class="btn go" style="margin-top:12px;">Launch Fit Checker</a>
-      </div>
-
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-box">
-        <div class="faq-item">
-          <h3>Does the 2D Fit Checker account for depth (height)?</h3>
-          <p>The 2D Fit Checker evaluates cross-sectional footprint (width &times; height). For 3D items, verify depth separately by running the shortest side against your container's depth limit.</p>
-        </div>
-        <div class="faq-item">
-          <h3>What does "Direct fit with extra space" mean?</h3>
-          <p>It means the item fits in its normal unrotated orientation, and there is surplus space remaining beyond your safety margin.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can objects fit diagonally?</h3>
-          <p>Rigid rectangular objects cannot simply be tipped diagonally without exceeding the container's opposite corner boundaries unless the object is flexible (like clothing) or very thin. The 2D Fit Checker evaluates safe orthogonal (0&deg; and 90&deg;) orientations.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Ad Slot (Phase D) -->
-    <div class="ad-slot-wrapper">
-      <div class="ad-slot slot-leaderboard" id="ad-guide-bot">
-
-      </div>
-    </div>
-  </article>
+  </div>
+</main>
 
   <!-- Footer Nav -->
   <footer class="site-footer">
@@ -298,6 +143,7 @@
         <div class="footer-col">
           <h3>Measurement Guides</h3>
           <ul>
+            <li><a href="/guides/">All Size Guides</a></li>
             <li><a href="/guides/calibrate-online-ruler/">Calibrate Screen Ruler</a></li>
             <li><a href="/guides/shoe-size-chart/">Shoe Size Chart (UK, India, US, EU)</a></li>
             <li><a href="/guides/tv-screen-size/">TV &amp; Screen Sizes in cm</a></li>
@@ -305,6 +151,8 @@
             <li><a href="/guides/paper-sizes/">Paper Sizes Reference</a></li>
             <li><a href="/guides/credit-card-size/">Credit Card Size</a></li>
             <li><a href="/guides/coin-and-note-sizes-india/">Indian Coin &amp; Note Sizes</a></li>
+            <li><a href="/guides/us-coin-sizes/">US Coin Sizes</a></li>
+            <li><a href="/guides/how-to-measure-if-it-fits/">Will It Fit? Guide</a></li>
             <li><a href="/guides/inches-to-cm-chart/">Inches to cm Chart</a></li>
             <li><a href="/guides/everyday-object-sizes/">Everyday Object Sizes</a></li>
             <li><a href="/guides/best-measuring-tools/">Best Measuring Tools</a></li>
@@ -314,6 +162,7 @@
           <h3>Trust & Legal</h3>
           <ul>
             <li><a href="/about/">About Us</a></li>
+            <li><a href="/how-we-check/">How We Check Sizes</a></li>
             <li><a href="/contact/">Contact Us</a></li>
             <li><a href="/privacy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Service</a></li>
@@ -321,8 +170,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 OnlineMeasurer.com &middot; Mezur Game. Hand-made web tools with zero external dependencies.</p>
-        <p>Accurate after calibration with an ISO/IEC 7810 credit card.</p>
+        <p>&copy; 2026 OnlineMeasurer.com. Free size tools, guides and the Mezur game.</p>
+        <p>The ruler is accurate to about half a millimetre after you match it to a bank card.</p>
         <p>As an Amazon Associate I earn from qualifying purchases.</p>
       </div>
     </div>

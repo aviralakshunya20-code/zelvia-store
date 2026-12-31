@@ -25,11 +25,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#4F46E5">
-  <title>Play Mezur – Everyday Object Size Estimation Game | OnlineMeasurer</title>
-  <meta name="description" content="Test your eye for real-world dimensions. Guess the exact millimeter sizes of coins, batteries, gadgets, and sports equipment across 8 progressive worlds.">
+  <title>Guess the Size: Free Object Size Game (Coins, Balls, Paper) | OnlineMeasurer</title>
+  <meta name="description" content="How long is an AA battery? Guess the size of 40 everyday objects, from coins to cricket pitches, then see the real measurement. Free, no sign-up.">
   <link rel="canonical" href="https://www.onlinemeasurer.com/play/">
-  <meta property="og:title" content="Play Mezur – Everyday Object Size Estimation Game">
-  <meta property="og:description" content="Test your eye for real-world dimensions. Guess sizes, measure on screen, and climb from Newbie to Maap Maharaja.">
+  <meta property="og:title" content="Guess the Size: Free Object Size Game (Coins, Balls, Paper)">
+  <meta property="og:description" content="How long is an AA battery? Guess the size of 40 everyday objects, from coins to cricket pitches, then see the real measurement. Free, no sign-up.">
   <meta property="og:url" content="https://www.onlinemeasurer.com/play/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.onlinemeasurer.com/assets/icon-512.png">
@@ -40,9 +40,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/tools.css">
   <link rel="stylesheet" href="../css/screens.css">
   <meta name="google-adsense-account" content="ca-pub-4972530077719727">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4972530077719727" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.onlinemeasurer.com/"}, {"@type": "ListItem", "position": 2, "name": "Size guessing game", "item": "https://www.onlinemeasurer.com/play/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the game free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs in your browser with no sign-up, and your progress is saved on your device."}}, {"@type": "Question", "name": "How do I unlock the next world?", "acceptedAnswer": {"@type": "Answer", "text": "Earn at least one star in the world before it. One star needs 200 points in a set of five rounds."}}, {"@type": "Question", "name": "Do I need the real objects?", "acceptedAnswer": {"@type": "Answer", "text": "No. Measuring the real object is only a bonus step, and you can skip it."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "After your first visit most of the game is stored in your browser, so it keeps working without a connection."}}]}]}
+  </script>
 </head>
 <body>
   <!-- Header Nav (Phase A) -->
@@ -58,21 +62,15 @@
         <a href="/actual-size/" class="nav-link">Actual Size</a>
         <a href="/fit-checker/" class="nav-link">Fit Checker</a>
         <a href="/play/" class="nav-link active" aria-current="page">Game</a>
-        <a href="/guides/calibrate-online-ruler/" class="nav-link">Guides</a>
+        <a href="/guides/" class="nav-link">Guides</a>
       </nav>
     </div>
   </header>
 
-  <div class="content-page" style="padding-bottom:12px;">
-    <header class="article-header" style="text-align:center; margin:12px 0 20px;">
-      <h1>Play Mezur – Everyday Object Size Estimation Game</h1>
-      <p style="font-size:20px; line-height:26px; max-width:680px; margin:0 auto;">
-        Train your estimation skills across 8 themed worlds. Each round challenges you to guess the physical millimeter dimension of an everyday object.
-      </p>
-    </header>
-  </div>
-
-  <!-- Interactive Game Area -->
+<header class="content-page article-header" style="text-align:center; margin:12px auto 0; padding-bottom:12px;">
+    <h1>Guess the Size: a Game About Everyday Objects</h1>
+    <p class="home-sub">Match your screen to a bank card once, then start guessing.</p>
+  </header>
   <main style="max-width:540px; margin:0 auto; padding:0 16px;">
     <section id="s-splash" hidden></section>
     <section id="s-calib" hidden></section>
@@ -86,61 +84,57 @@
     <section id="s-settings" hidden></section>
   </main>
 
-  <!-- How to Play & Rules Description (Real Crawlable Content) -->
-  <section class="content-page" style="margin-top:24px;">
+  <div class="content-page" style="margin-top:24px;">
     <div class="article-body">
-      <h2>Game Rules & How Scoring Works</h2>
-      <p>
-        Every set consists of 5 interactive rounds. In each round, an object from the selected world is presented alongside its target measurement (such as diameter, length, or height).
-      </p>
-      <ul>
-        <li><strong>Step 1: The Guess Phase</strong> – Use the slider and fine-tuning (+/-) buttons to set your estimate in millimeters or centimeters. Pressing "Pakka!" locks in your guess.</li>
-        <li><strong>Step 2: Bonus Measurement</strong> – If you possess the physical object (such as a coin, battery, or card) and it fits on your screen, you can place it directly over your calibrated display and drag the marker jaws for bonus points.</li>
-        <li><strong>Step 3: Reveal & Scoring</strong> – The exact dimension is shown alongside your estimate. High accuracy yields up to 100 points per round plus combo multipliers (up to 1.3x) for consecutive good guesses.</li>
-        <li><strong>Step 4: Stars & XP</strong> – Finish 5 rounds to calculate your set score, earn up to 3 stars, gain XP, and unlock subsequent worlds.</li>
-      </ul>
+      <p>How long is an AA battery? How wide is a ₹10 coin? Most of us handle these things every day and still guess wrong. Each round shows one object. You set its size, then see the real number.</p>
 
-      <h2>Screen Calibration Reminder</h2>
-      <p>
-        To ensure that screen measurements and bonus rounds correspond to genuine physical dimensions, make sure your screen is calibrated. Calibration uses an ISO/IEC 7810 credit card (85.6 mm length). You can recalibrate anytime via the Settings or Ruler pages.
-      </p>
-    </div>
-  </section>
-
-  <!-- extra-content -->
-  <section class="content-page" style="margin-top:8px;">
-    <div class="article-body">
-      <h2>How to Play</h2>
+      <h2>How to play</h2>
       <ol>
-        <li><strong>Calibrate</strong> your screen once with a bank card so sizes are real.</li>
-        <li><strong>Guess</strong> the size of an everyday object — a coin, a battery, a sheet of paper — by dragging on screen.</li>
-        <li><strong>Reveal</strong> the true size and score points for accuracy. Within 2% is a perfect score.</li>
-        <li><strong>Progress</strong> through 8 worlds, from pocket coins to sports courts, unlocking new items and titles.</li>
+        <li><strong>Guess.</strong> Set the size with the slider and the + and − buttons, then lock it in. A hint costs 10 points.</li>
+        <li><strong>Measure for a bonus.</strong> If you have the object and it fits on your screen, lay it on the ruler for up to 30 extra points. You can skip this.</li>
+        <li><strong>See the answer.</strong> The real size appears next to your guess. Five rounds make a set.</li>
       </ol>
-      <h2>The 8 Worlds</h2>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>World</th><th>Examples</th><th>Size range</th></tr></thead>
-          <tbody>
-            <tr><td>Pocket Coins</td><td>₹1–₹10 coins, bank card</td><td>2–9 cm</td></tr>
-            <tr><td>Battery Bazaar</td><td>Coin cell, AA, 9V, playing card</td><td>2–9 cm</td></tr>
-            <tr><td>Gadget Box</td><td>Nano SIM, USB plug, Rubik's cube, CD</td><td>1–12 cm</td></tr>
-            <tr><td>Paper Stack</td><td>A6, A4 and A3 sheets</td><td>10–42 cm</td></tr>
-            <tr><td>Sports Spheres</td><td>Golf, tennis, cricket and football</td><td>4–22 cm</td></tr>
-            <tr><td>Banknotes</td><td>₹10 to ₹500 notes, US dollar</td><td>12–16 cm</td></tr>
-            <tr><td>Big Measures</td><td>Racket, stump, bat, doorway</td><td>0.7–2.1 m</td></tr>
-            <tr><td>Grand Distances</td><td>Basketball hoop, goal, pitch, court</td><td>3–24 m</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h2>Frequently Asked Questions</h2>
-        <details class="home-more"><summary>Is the game free?</summary><div><p>Yes. It runs in your browser with no sign-up, and your progress is saved on your device.</p></div></details>
-        <details class="home-more"><summary>Does it work offline?</summary><div><p>After your first visit the game is cached, so most of it keeps working without a connection.</p></div></details>
-        <details class="home-more"><summary>How is the score calculated?</summary><div><p>Points depend on how close your guess is in percent. A guess within about 2% earns full points, and points fall as the error grows.</p></div></details>
-    </div>
-  </section>
 
-  <!-- Footer Nav (Phase A, C) -->
+      <h2>How points work</h2>
+      <figure class="figure"><div class="figure-scroll"><svg viewBox="0 0 170 75" role="img" aria-label="Points fall from 100 at 2 percent error to 0 at 50 percent error" font-family="Inter,Segoe UI,Arial,sans-serif"><line x1="24" y1="62.0" x2="156" y2="62.0" stroke="#E2E8F0" stroke-width=".5"/><text x="21" y="63.4" font-size="4" fill="#64748B" text-anchor="end" font-weight="400">0</text><line x1="24" y1="36.0" x2="156" y2="36.0" stroke="#E2E8F0" stroke-width=".5"/><text x="21" y="37.4" font-size="4" fill="#64748B" text-anchor="end" font-weight="400">50</text><line x1="24" y1="10.0" x2="156" y2="10.0" stroke="#E2E8F0" stroke-width=".5"/><text x="21" y="11.4" font-size="4" fill="#64748B" text-anchor="end" font-weight="400">100</text><polyline points="24.0,10.0 29.2,10.0 154.0,62.0" fill="none" stroke="#4F46E5" stroke-width="1.4"/><circle cx="37.0" cy="13.119999999999997" r="1.6" fill="#F59E0B"/><text x="40.0" y="11.619999999999997" font-size="4" fill="#0F172A" text-anchor="start" font-weight="400">5% off = 94</text><circle cx="50.0" cy="18.839999999999996" r="1.6" fill="#F59E0B"/><text x="53.0" y="17.339999999999996" font-size="4" fill="#0F172A" text-anchor="start" font-weight="400">10% off = 83</text><circle cx="89.0" cy="34.96" r="1.6" fill="#F59E0B"/><text x="92.0" y="33.46" font-size="4" fill="#0F172A" text-anchor="start" font-weight="400">25% off = 52</text><circle cx="128.0" cy="51.08" r="1.6" fill="#F59E0B"/><text x="131.0" y="49.58" font-size="4" fill="#0F172A" text-anchor="start" font-weight="400">40% off = 21</text><text x="24.0" y="68" font-size="4" fill="#64748B" text-anchor="middle" font-weight="400">0%</text><text x="50.0" y="68" font-size="4" fill="#64748B" text-anchor="middle" font-weight="400">10%</text><text x="76.0" y="68" font-size="4" fill="#64748B" text-anchor="middle" font-weight="400">20%</text><text x="102.0" y="68" font-size="4" fill="#64748B" text-anchor="middle" font-weight="400">30%</text><text x="128.0" y="68" font-size="4" fill="#64748B" text-anchor="middle" font-weight="400">40%</text><text x="154.0" y="68" font-size="4" fill="#64748B" text-anchor="middle" font-weight="400">50%</text><text x="90" y="74" font-size="4" fill="#64748B" text-anchor="middle" font-weight="400">How far off your guess is</text></svg></div><figcaption>Within 2% is a perfect 100. At 50% off or more you score 0.</figcaption></figure>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Part of the score</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Guess</td><td>Up to 100 points, by how close you are in percent</td></tr>
+<tr><td>Real measurement</td><td>30 points within 3%, 15 points within 6%</td></tr>
+<tr><td>Streak</td><td>Score 70 or more in a row: ×1.2 for two rounds, ×1.5 for three, ×2 for four or more</td></tr>
+<tr><td>Stars per set</td><td>1 star from 200 points, 2 from 450, 3 from 700</td></tr>
+<tr><td>XP</td><td>One tenth of your set score</td></tr>
+</tbody></table></div>
+      <p>Scoring by percent keeps it fair. Being 5 mm out on a coin is a poor guess; being 5 mm out on a cricket bat is excellent.</p>
+
+      <h2>The 8 worlds</h2>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>World</th><th>Examples</th><th>Size range</th></tr></thead><tbody>
+<tr><td>1. Pocket Coins</td><td>₹1 to ₹10 coins, bank card</td><td>2–9 cm</td></tr>
+<tr><td>2. Battery Bazaar</td><td>Coin cell, AA, 9V, playing card</td><td>2–9 cm</td></tr>
+<tr><td>3. Gadget Box</td><td>Nano SIM, USB plug, Rubik's cube, CD, card thickness</td><td>0.76 mm–12 cm</td></tr>
+<tr><td>4. Paper Stack</td><td>A6, A4 and A3 sheets</td><td>10–42 cm</td></tr>
+<tr><td>5. Sports Spheres</td><td>Golf, tennis, cricket and football</td><td>4–22 cm</td></tr>
+<tr><td>6. Banknotes</td><td>₹10 to ₹500 notes, US dollar</td><td>12–16 cm</td></tr>
+<tr><td>7. Big Measures</td><td>Racket, stump, bat, doorway</td><td>0.7–2.1 m</td></tr>
+<tr><td>8. Grand Distances</td><td>Basketball hoop, goal, pitch, court</td><td>3–24 m</td></tr>
+</tbody></table></div>
+
+      <h2>Why some worlds are harder</h2>
+      <ul>
+        <li><strong>Banknotes</strong> look easy, but the ₹100 and ₹500 notes differ by only 8 mm.</li>
+        <li><strong>Card thickness</strong> catches nearly everyone: 0.76 mm is less than one mark on a school ruler.</li>
+        <li><strong>Courts and pitches</strong> are too big to picture at once. Compare them with something you have walked: a cricket pitch is about 20 metres, a tennis court nearly 24.</li>
+      </ul>
+      <p>To learn the numbers first, read <a href="/guides/everyday-object-sizes/">everyday object sizes</a> or <a href="/guides/coin-and-note-sizes-india/">Indian coin and note sizes</a>. For a quick round each day, try the <a href="/daily/">daily challenge</a>.</p>
+      <h2>Questions people ask</h2>
+<details class="home-more"><summary>Is the game free?</summary><div><p>Yes. It runs in your browser with no sign-up, and your progress is saved on your device.</p></div></details>
+<details class="home-more"><summary>How do I unlock the next world?</summary><div><p>Earn at least one star in the world before it. One star needs 200 points in a set of five rounds.</p></div></details>
+<details class="home-more"><summary>Do I need the real objects?</summary><div><p>No. Measuring the real object is only a bonus step, and you can skip it.</p></div></details>
+<details class="home-more"><summary>Does it work offline?</summary><div><p>After your first visit most of the game is stored in your browser, so it keeps working without a connection.</p></div></details>
+      <p class="small">Where these numbers come from: see <a href="/how-we-check/">how we source and check sizes</a>.</p>
+    </div>
+  </div>
+
+  <!-- Footer Nav -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-grid">
@@ -158,6 +152,7 @@
         <div class="footer-col">
           <h3>Measurement Guides</h3>
           <ul>
+            <li><a href="/guides/">All Size Guides</a></li>
             <li><a href="/guides/calibrate-online-ruler/">Calibrate Screen Ruler</a></li>
             <li><a href="/guides/shoe-size-chart/">Shoe Size Chart (UK, India, US, EU)</a></li>
             <li><a href="/guides/tv-screen-size/">TV &amp; Screen Sizes in cm</a></li>
@@ -165,6 +160,8 @@
             <li><a href="/guides/paper-sizes/">Paper Sizes Reference</a></li>
             <li><a href="/guides/credit-card-size/">Credit Card Size</a></li>
             <li><a href="/guides/coin-and-note-sizes-india/">Indian Coin &amp; Note Sizes</a></li>
+            <li><a href="/guides/us-coin-sizes/">US Coin Sizes</a></li>
+            <li><a href="/guides/how-to-measure-if-it-fits/">Will It Fit? Guide</a></li>
             <li><a href="/guides/inches-to-cm-chart/">Inches to cm Chart</a></li>
             <li><a href="/guides/everyday-object-sizes/">Everyday Object Sizes</a></li>
             <li><a href="/guides/best-measuring-tools/">Best Measuring Tools</a></li>
@@ -174,6 +171,7 @@
           <h3>Trust & Legal</h3>
           <ul>
             <li><a href="/about/">About Us</a></li>
+            <li><a href="/how-we-check/">How We Check Sizes</a></li>
             <li><a href="/contact/">Contact Us</a></li>
             <li><a href="/privacy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Service</a></li>
@@ -181,8 +179,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 OnlineMeasurer.com &middot; Mezur Game. Hand-made web tools with zero external dependencies.</p>
-        <p>Accurate after calibration with an ISO/IEC 7810 credit card.</p>
+        <p>&copy; 2026 OnlineMeasurer.com. Free size tools, guides and the Mezur game.</p>
+        <p>The ruler is accurate to about half a millimetre after you match it to a bank card.</p>
         <p>As an Amazon Associate I earn from qualifying purchases.</p>
       </div>
     </div>

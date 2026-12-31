@@ -83,25 +83,31 @@ export const STRINGS = {
 
     // Daily Hunt
     dailyTitle: "Today's Hunt",
-    dailyTargetMsg: 'Estimate today secret length:',
+    dailyTargetMsg: 'Draw a bar this long, by eye:',
+    dailyAllowed: '± {tol} mm counts as a hit',
+    dailyDragHint: 'Drag to set the length',
+    dailyShorter: 'A little shorter',
+    dailyLonger: 'A little longer',
+    dailyTooLong: 'Too long. Try again (attempt {n}).',
+    dailyTooShort: 'Too short. Try again (attempt {n}).',
+    dailyTargetLabel: 'Target',
+    dailyYoursLabel: 'Your bar',
     dailySubmitBtn: 'Check Guess',
-    dailyStreakSuccess: 'Hit! Streak: {streak}',
-    dailyStreakMiss: 'Off by {diff} mm. Try again!',
     dailyAlreadyDone: 'Completed Today!',
     dailyComeBackTomorrow: 'Come back tomorrow for a new hunt!',
 
     // Fit Checker
     fitTitle: 'Will It Fit?',
-    fitPresetsTitle: '⚡ Quick Presets (Daily Commerce & Travel):',
+    fitPresetsTitle: 'Quick presets',
     fitItemHeader: 'Item (L x W x H)',
     fitSpaceHeader: 'Space (L x W x H)',
-    fitGapLabel: 'Clearance margin:',
+    fitGapLabel: 'Spare room to leave (total):',
     fitCheckBtn: 'Calculate Fit',
     fitResultFits: 'IT FITS',
     fitResultNoFit: 'DOES NOT FIT',
     fitSpareTitle: 'Spare clearance space:',
     fitDeficitTitle: 'Deficit (too small):',
-    fitDisclaimer: 'Orthogonal 2D boundary calculation without tilt.',
+    fitDisclaimer: 'Checks length, width and height in every straight position. Tilting is not included.',
 
     // Ruler Tool
     toolTitle: 'Online Screen Ruler',
@@ -235,10 +241,16 @@ export const STRINGS = {
 
     // Daily Hunt
     dailyTitle: 'Aaj ka Hunt',
-    dailyTargetMsg: 'Aaj ki secret lambai andaaza lagao:',
+    dailyTargetMsg: 'Andaaze se itni lambi patti banao:',
+    dailyAllowed: '± {tol} mm tak sahi maana jayega',
+    dailyDragHint: 'Kheench kar lambai set karo',
+    dailyShorter: 'Thoda chhota',
+    dailyLonger: 'Thoda bada',
+    dailyTooLong: 'Zyada lamba hai. Dobara try karo (koshish {n}).',
+    dailyTooShort: 'Chhota hai. Dobara try karo (koshish {n}).',
+    dailyTargetLabel: 'Target',
+    dailyYoursLabel: 'Aapki patti',
     dailySubmitBtn: 'Check karo',
-    dailyStreakSuccess: 'Mil gaya! Streak: {streak}',
-    dailyStreakMiss: 'Door the ({diff} mm ka farq). Dobara try karo!',
     dailyAlreadyDone: 'AAJ KA HO GAYA',
     dailyComeBackTomorrow: 'Kal phir aana!',
 

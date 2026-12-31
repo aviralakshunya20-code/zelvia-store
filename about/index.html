@@ -25,11 +25,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#4F46E5">
-  <title>About Mezur & OnlineMeasurer – Hand-Crafted Measurement Tools</title>
-  <meta name="description" content="Learn about Mezur and OnlineMeasurer: our philosophy of hand-crafted, lightweight web tools, privacy-first design, and physical size intuition.">
+  <title>About OnlineMeasurer: What It Is and How It Works</title>
+  <meta name="description" content="OnlineMeasurer is a small independent site with a calibrated online ruler, actual-size tools and size guides. What we do, what we do not promise, and how it is paid for.">
   <link rel="canonical" href="https://www.onlinemeasurer.com/about/">
-  <meta property="og:title" content="About Mezur & OnlineMeasurer">
-  <meta property="og:description" content="Hand-crafted web utilities and estimation game built with pure vanilla HTML, CSS, and JavaScript.">
+  <meta property="og:title" content="About OnlineMeasurer: What It Is and How It Works">
+  <meta property="og:description" content="OnlineMeasurer is a small independent site with a calibrated online ruler, actual-size tools and size guides. What we do, what we do not promise, and how it is paid for.">
   <meta property="og:url" content="https://www.onlinemeasurer.com/about/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.onlinemeasurer.com/assets/icon-512.png">
@@ -40,8 +40,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/tools.css">
   <meta name="google-adsense-account" content="ca-pub-4972530077719727">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4972530077719727" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.onlinemeasurer.com/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://www.onlinemeasurer.com/about/"}]}]}
+  </script>
 </head>
 <body>
   <!-- Header Nav -->
@@ -57,52 +61,44 @@
         <a href="/actual-size/" class="nav-link">Actual Size</a>
         <a href="/fit-checker/" class="nav-link">Fit Checker</a>
         <a href="/play/" class="nav-link">Game</a>
-        <a href="/guides/calibrate-online-ruler/" class="nav-link">Guides</a>
+        <a href="/guides/" class="nav-link">Guides</a>
       </nav>
     </div>
   </header>
 
-  <main class="content-page">
-    <header class="article-header">
-      <h1>About Mezur and OnlineMeasurer</h1>
-      <div class="article-meta">
-        <span>Hand-Crafted Web Utilities</span>
-        <span>&middot;</span>
-        <span>Zero Framework Bloat</span>
-      </div>
-    </header>
+<main class="content-page">
+  <header class="article-header">
+    <h1>About OnlineMeasurer</h1>
+    <div class="article-meta"><span>Updated: December 2026</span></div>
+  </header>
+  <div class="article-body">
+    <p>OnlineMeasurer is a small, independent website that helps you find out how big something is: on your screen, on paper, or in your hand.</p>
 
-    <div class="article-body">
-      <h2>Our Mission</h2>
-      <p>
-        In an era of hyper-digitized screens, humans are gradually losing their innate physical feel for real-world dimensions. Ask someone how long an AA battery is, what the exact diameter of a ₹10 coin is, or whether an A4 document fits inside an A5 sleeve, and many hesitate.
-      </p>
-      <p>
-        <strong>Mezur</strong> (phonetic for <em>measure</em>) was created to bridge digital screens and physical reality. We provide both a practical utility—an on-screen millimeter and inch ruler calibrated against the universal banking card standard—and an engaging browser game that trains your perceptual estimation of physical objects across 8 themed worlds.
-      </p>
-
-      <h2>The Hand-Made Philosophy</h2>
-      <p>
-        Most modern web applications are burdened by megabytes of third-party JavaScript frameworks, opaque tracking scripts, and complex build toolchains. Mezur takes the exact opposite architectural approach:
-      </p>
-      <ul>
-        <li><strong>Pure Vanilla Web Technologies:</strong> Built exclusively with clean semantic HTML, modular CSS, and lightweight vanilla ES modules. There is no React, Vue, webpack, or bloated npm dependency.</li>
-        <li><strong>Warm Visual Aesthetics:</strong> Inspired by warm craft paper, hand-drawn ink lines, tactile physical cards, and gentle paper textures instead of generic corporate templates.</li>
-        <li><strong>Local-First Storage:</strong> Your calibration settings, sound preferences, high scores, and daily streaks remain stored directly on your device in your browser's private local storage. We do not require accounts, passwords, or cloud database sync for core utility use.</li>
-        <li><strong>Instant Loading:</strong> The entire application loads in milliseconds and works offline seamlessly as a Progressive Web App (PWA).</li>
-      </ul>
-
-      <h2>Who We Are</h2>
-      <p>
-        OnlineMeasurer.com is an independent web publication and utility suite created by developers and educators passionate about physics, geometry, and thoughtful software design. We believe the web should be fast, respectful of visitor attention, and genuinely useful.
-      </p>
-
-      <h2>Get in Touch</h2>
-      <p>
-        Have feedback, questions about our calibration algorithms, or an idea for a new measurement world? We welcome your thoughts. Visit our <a href="/contact/">Contact Page</a> to drop us a note.
-      </p>
+    <h2>Why it exists</h2>
+    <p>Many "online rulers" are simply wrong. A web browser does not know how large your screen is, so an uncalibrated ruler can be off by several millimetres in every centimetre. Our <a href="/ruler/">ruler</a> asks you to match a bank card once. Bank cards are the same size all over the world, so after that a centimetre on your screen is a centimetre.</p>
+    <p>The same idea runs through the rest of the site: give a clear number, show it at real size when possible, and say how far you can trust it.</p>
+    <h2>What you can do here</h2>
+    <div class="link-grid">
+      <a href="/ruler/"><b>Measure small things</b><span>mm, cm and inch ruler</span></a>
+      <a href="/actual-size/"><b>See real sizes</b><span>Cards, photos, SIMs, coins, batteries</span></a>
+      <a href="/ring-size/"><b>Find a ring size</b><span>US, UK and EU</span></a>
+      <a href="/fit-checker/"><b>Check if it fits</b><span>Boxes, drawers, cabin bags</span></a>
+      <a href="/guides/"><b>Look up a size</b><span>Paper, TVs, shoes, coins, photos</span></a>
+      <a href="/play/"><b>Train your eye</b><span>The Mezur guessing game</span></a>
     </div>
-  </main>
+    <h2>What we do not promise</h2>
+    <p>A phone or laptop screen is not a precision instrument. After calibration, expect a reading to be right to about half a millimetre. That is fine for a screw, a ring or a photo. It is not fine for engineering, medical or legal work, where you need a proper tool. The <a href="/guides/best-measuring-tools/">measuring tools guide</a> explains which one.</p>
+    <h2>Where the numbers come from</h2>
+    <p>Sizes come from official standards and from the organisations that set them. The list of sources, and what we do when a size varies, is on <a href="/how-we-check/">how we source and check sizes</a>.</p>
+    <h2>How the site is paid for</h2>
+    <p>Every tool is free and needs no account. We plan to cover the costs with adverts from Google. One guide and the ring size page also contain Amazon affiliate links, which are marked. If you buy through one, we may earn a small commission and you pay the same price. Neither changes the sizes we publish.</p>
+    <h2>What is Mezur?</h2>
+    <p>Mezur is the name of the ruler and guessing game on this site, and of the character you meet in the game. It is said like "measure".</p>
+    <h2>Found a mistake?</h2>
+    <p>Please <a href="/contact/">tell us</a>. A wrong size is the most useful thing you can report.</p>
+
+  </div>
+</main>
 
   <!-- Footer Nav -->
   <footer class="site-footer">
@@ -122,6 +118,7 @@
         <div class="footer-col">
           <h3>Measurement Guides</h3>
           <ul>
+            <li><a href="/guides/">All Size Guides</a></li>
             <li><a href="/guides/calibrate-online-ruler/">Calibrate Screen Ruler</a></li>
             <li><a href="/guides/shoe-size-chart/">Shoe Size Chart (UK, India, US, EU)</a></li>
             <li><a href="/guides/tv-screen-size/">TV &amp; Screen Sizes in cm</a></li>
@@ -129,6 +126,8 @@
             <li><a href="/guides/paper-sizes/">Paper Sizes Reference</a></li>
             <li><a href="/guides/credit-card-size/">Credit Card Size</a></li>
             <li><a href="/guides/coin-and-note-sizes-india/">Indian Coin &amp; Note Sizes</a></li>
+            <li><a href="/guides/us-coin-sizes/">US Coin Sizes</a></li>
+            <li><a href="/guides/how-to-measure-if-it-fits/">Will It Fit? Guide</a></li>
             <li><a href="/guides/inches-to-cm-chart/">Inches to cm Chart</a></li>
             <li><a href="/guides/everyday-object-sizes/">Everyday Object Sizes</a></li>
             <li><a href="/guides/best-measuring-tools/">Best Measuring Tools</a></li>
@@ -138,6 +137,7 @@
           <h3>Trust & Legal</h3>
           <ul>
             <li><a href="/about/">About Us</a></li>
+            <li><a href="/how-we-check/">How We Check Sizes</a></li>
             <li><a href="/contact/">Contact Us</a></li>
             <li><a href="/privacy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Service</a></li>
@@ -145,8 +145,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 OnlineMeasurer.com &middot; Mezur Game. Hand-made web tools with zero external dependencies.</p>
-        <p>Accurate after calibration with an ISO/IEC 7810 credit card.</p>
+        <p>&copy; 2026 OnlineMeasurer.com. Free size tools, guides and the Mezur game.</p>
+        <p>The ruler is accurate to about half a millimetre after you match it to a bank card.</p>
         <p>As an Amazon Associate I earn from qualifying purchases.</p>
       </div>
     </div>

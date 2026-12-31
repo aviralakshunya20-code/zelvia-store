@@ -25,11 +25,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#4F46E5">
-  <title>Online Fit Checker – 2D Dimension & Clearance Calculator | OnlineMeasurer</title>
-  <meta name="description" content="Calculate whether an item fits inside a box, drawer, or package. Tests 2D clearance margins and 90-degree rotation with an instant visual scale preview.">
+  <title>Will It Fit? Free Fit Checker for Boxes, Bags &amp; Drawers | OnlineMeasurer</title>
+  <meta name="description" content="Enter length, width and height to see if an item fits a box, drawer, courier parcel or airline cabin limit, in any straight position, with spare room shown.">
   <link rel="canonical" href="https://www.onlinemeasurer.com/fit-checker/">
-  <meta property="og:title" content="Online Fit Checker – 2D Dimension & Clearance Calculator">
-  <meta property="og:description" content="Will it fit? Enter container and object dimensions to calculate clearance tolerances and rotation fit instantly.">
+  <meta property="og:title" content="Will It Fit? Free Fit Checker for Boxes, Bags &amp; Drawers">
+  <meta property="og:description" content="Enter length, width and height to see if an item fits a box, drawer, courier parcel or airline cabin limit, in any straight position, with spare room shown.">
   <meta property="og:url" content="https://www.onlinemeasurer.com/fit-checker/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.onlinemeasurer.com/assets/icon-512.png">
@@ -40,9 +40,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/tools.css">
   <link rel="stylesheet" href="../css/screens.css">
   <meta name="google-adsense-account" content="ca-pub-4972530077719727">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4972530077719727" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.onlinemeasurer.com/"}, {"@type": "ListItem", "position": 2, "name": "Fit checker", "item": "https://www.onlinemeasurer.com/fit-checker/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the fit checker work in 3D?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter length, width and height for both the item and the space. It compares shortest side with shortest, middle with middle and longest with longest, which covers every way of turning the item straight."}}, {"@type": "Question", "name": "What should I enter as spare room?", "acceptedAnswer": {"@type": "Answer", "text": "The total gap you want along each direction. For 10 mm of padding on both sides, enter 20 mm."}}, {"@type": "Question", "name": "Why does it say \"does not fit\" when my item fits at an angle?", "acceptedAnswer": {"@type": "Answer", "text": "The checker only tests straight positions. A thin item can sometimes go in tilted, but that is hard to rely on for a parcel or a cabin bag."}}, {"@type": "Question", "name": "How do I measure an item without a tape?", "acceptedAnswer": {"@type": "Answer", "text": "Use the on-screen ruler for small items, or compare with something of known size such as an A4 sheet (21 × 29.7 cm) or a bank card (8.56 × 5.4 cm)."}}]}]}
+  </script>
 </head>
 <body>
   <!-- Header Nav (Phase A) -->
@@ -58,89 +62,67 @@
         <a href="/actual-size/" class="nav-link">Actual Size</a>
         <a href="/fit-checker/" class="nav-link active" aria-current="page">Fit Checker</a>
         <a href="/play/" class="nav-link">Game</a>
-        <a href="/guides/calibrate-online-ruler/" class="nav-link">Guides</a>
+        <a href="/guides/" class="nav-link">Guides</a>
       </nav>
     </div>
   </header>
 
-  <div class="content-page" style="padding-bottom:12px;">
-    <header class="article-header" style="text-align:center; margin:12px 0 20px;">
-      <h1>Online Fit Checker – 2D Dimension & Clearance Calculator</h1>
-      <p style="font-size:20px; line-height:26px; max-width:680px; margin:0 auto;">
-        Determine if an object fits inside a courier box, airline luggage, or envelope. Features 1-click presets for flight cabin bags (55&times;35&times;25 cm), parcel boxes, laptop sleeves, and custom safety margins.
-      </p>
-    </header>
-  </div>
-
-  <!-- Interactive Fit Checker Area -->
+<header class="content-page article-header" style="text-align:center; margin:12px auto 0; padding-bottom:12px;">
+    <h1>Fit Checker: Will It Fit?</h1>
+    <p class="home-sub">Enter the item and the space. See if it fits a box, bag, drawer or cabin limit, and how much room is left.</p>
+  </header>
   <main style="max-width:540px; margin:0 auto; padding:0 16px;">
     <section id="s-fit"></section>
   </main>
 
-  <!-- Detailed Guidance on 2D Clearance Calculations -->
-  <section class="content-page" style="margin-top:28px;">
+  <div class="content-page" style="margin-top:28px;">
     <div class="article-body">
-      <h2>How the 2D Fit Calculator Works</h2>
-      <p>
-        The Fit Checker evaluates whether an item (with given width and height) can be placed entirely inside an outer container (such as a parcel box, drawer, or luggage compartment) while honoring a designated border clearance margin.
-      </p>
-      <h3>Direct Orientation vs Rotated Fit</h3>
-      <p>
-        An object can fit in either its original orientation or rotated by 90 degrees:
-      </p>
-      <ul>
-        <li><strong>Direct Fit:</strong> <code>(item.width + 2 &times; margin &le; box.width)</code> AND <code>(item.height + 2 &times; margin &le; box.height)</code>.</li>
-        <li><strong>Rotated 90&deg; Fit:</strong> <code>(item.height + 2 &times; margin &le; box.width)</code> AND <code>(item.width + 2 &times; margin &le; box.height)</code>.</li>
-      </ul>
+      <h2>A real example: one bag, two airlines</h2>
+      <figure class="figure"><div class="figure-scroll"><svg viewBox="0 0 156 68" role="img" aria-label="The same 54 by 38 by 20 cm bag fits the Air India limit but not the IndiGo limit" font-family="Inter,Segoe UI,Arial,sans-serif"><text x="35" y="8" font-size="4.6" fill="#0F172A" text-anchor="middle" font-weight="700">IndiGo limit 55 × 35 × 25</text><rect x="8" y="14" width="55" height="35" fill="#EEF2FF" stroke="#4F46E5" stroke-width=".5"/><rect x="8" y="14" width="54" height="38" fill="#FECACA" fill-opacity=".8" stroke="#B91C1C" stroke-width=".6"/><text x="35" y="62" font-size="4.2" fill="#B91C1C" text-anchor="middle" font-weight="700">38 is over 35: does not fit</text><text x="119" y="8" font-size="4.6" fill="#0F172A" text-anchor="middle" font-weight="700">Air India limit 55 × 40 × 20</text><rect x="92" y="14" width="55" height="40" fill="#EEF2FF" stroke="#4F46E5" stroke-width=".5"/><rect x="92" y="16" width="54" height="38" fill="#D1FAE5" fill-opacity=".8" stroke="#047857" stroke-width=".6"/><text x="119" y="62" font-size="4.2" fill="#047857" text-anchor="middle" font-weight="700">54 × 38 × 20: fits</text></svg></div><figcaption>The same 54 × 38 × 20 cm bag, seen from the front.</figcaption></figure>
+      <p>Both airlines allow 115 cm in total, but the shapes differ. IndiGo lists 55 × 35 × 25 cm and Air India lists 55 × 40 × 20 cm. A 54 × 38 × 20 cm bag passes one and is 3 cm too wide for the other. Limits change, so check the <a href="https://www.goindigo.in/baggage/cabin-baggage.html" target="_blank" rel="noopener">IndiGo</a> or <a href="https://www.airindia.com/in/en/travel-information/baggage-guidelines/cabin-baggage.html" target="_blank" rel="noopener">Air India</a> page before you fly, and include wheels and handles when you measure.</p>
 
-      <h3>Why Safety Margin Matters</h3>
-      <p>
-        In the real world, rigid objects cannot slide into containers that match their exact theoretical dimensions. Extra clearance margin is required to account for:
-      </p>
+      <h2>How the check works</h2>
+      <ol>
+        <li>It sorts the three sides of the item and of the space from shortest to longest.</li>
+        <li>It adds the spare room you asked for to each side of the item.</li>
+        <li>It compares them in order. If every side of the space is big enough, the item fits.</li>
+      </ol>
+      <p>Sorting means you do not have to work out which way to turn the item. If it fits in any straight position, the answer is yes.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th></th><th>Shortest</th><th>Middle</th><th>Longest</th></tr></thead><tbody>
+<tr><td>Item</td><td>100 mm</td><td>200 mm</td><td>300 mm</td></tr>
+<tr><td>Item + 15 mm spare room</td><td>115 mm</td><td>215 mm</td><td>315 mm</td></tr>
+<tr><td>Box (inside)</td><td>120 mm</td><td>250 mm</td><td>350 mm</td></tr>
+<tr><td><strong>Left over</strong></td><td><strong>5 mm</strong></td><td><strong>35 mm</strong></td><td><strong>35 mm</strong></td></tr>
+</tbody></table></div>
+
+      <h2>How much spare room to enter</h2>
+      <p>These are practical starting points, not official rules. The number is the <strong>total</strong> for both sides together.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Situation</th><th>Spare room to enter</th><th>Why</th></tr></thead><tbody>
+<tr><td>Papers in an envelope or folder</td><td>5–10 mm</td><td>They slide in without bent corners</td></tr>
+<tr><td>Laptop in a padded sleeve</td><td>10–20 mm</td><td>Zip and padding take up space</td></tr>
+<tr><td>Tray inside a drawer</td><td>15–20 mm</td><td>Room for fingers to lift it out</td></tr>
+<tr><td>Fragile item in a courier box</td><td>40–50 mm</td><td>About 2 cm of padding on every side</td></tr>
+<tr><td>Furniture through a doorway</td><td>50 mm or more</td><td>Hands, hinges and turning</td></tr>
+<tr><td>Bag against an airline limit</td><td>0 mm</td><td>The limit is already the maximum</td></tr>
+</tbody></table></div>
+
+      <h2>Measure the space correctly</h2>
       <ul>
-        <li><strong>Protective Padding:</strong> Bubble wrap, corrugated cardboard, or protective foam (typically 10 mm to 25 mm).</li>
-        <li><strong>Finger Clearance:</strong> Space to grasp and lift the item out of a deep drawer or box without tilting.</li>
-        <li><strong>Manufacturing Variance:</strong> Slight bends, seams, or corner radii in cardboard and plastic bins.</li>
-        <li>Read our in-depth <a href="/guides/how-to-measure-if-it-fits/">Clearance & Fit Guide</a> for recommended tolerances across everyday storage items.</li>
+        <li><strong>Measure inside, not outside.</strong> The walls of a cardboard box or drawer take up several millimetres on each side.</li>
+        <li><strong>Use the narrowest point.</strong> Runners, hinges and handles often stick out.</li>
+        <li><strong>Check the box is square.</strong> Old drawers can be narrower at the back than at the front.</li>
+        <li><strong>Bags lose space when full.</strong> Measure them empty, then keep a little extra room.</li>
       </ul>
+      <p>The full guide is here: <a href="/guides/how-to-measure-if-it-fits/">how to measure if it fits</a>.</p>
+      <h2>Questions people ask</h2>
+<details class="home-more"><summary>Does the fit checker work in 3D?</summary><div><p>Yes. Enter length, width and height for both the item and the space. It compares shortest side with shortest, middle with middle and longest with longest, which covers every way of turning the item straight.</p></div></details>
+<details class="home-more"><summary>What should I enter as spare room?</summary><div><p>The total gap you want along each direction. For 10 mm of padding on both sides, enter 20 mm.</p></div></details>
+<details class="home-more"><summary>Why does it say "does not fit" when my item fits at an angle?</summary><div><p>The checker only tests straight positions. A thin item can sometimes go in tilted, but that is hard to rely on for a parcel or a cabin bag.</p></div></details>
+<details class="home-more"><summary>How do I measure an item without a tape?</summary><div><p>Use the <a href="/ruler/">on-screen ruler</a> for small items, or compare with something of known size such as an A4 sheet (21 × 29.7 cm) or a bank card (8.56 × 5.4 cm).</p></div></details>
     </div>
-  </section>
+  </div>
 
-  <!-- extra-content -->
-  <section class="content-page" style="margin-top:8px;">
-    <div class="article-body">
-      <h2>How the Fit Checker Works</h2>
-      <p>
-        Enter the length and width of the item and of the space (a box, drawer, envelope or bag pocket). The checker compares them with a clearance margin and also tries the item rotated by 90°, because something that doesn't fit lengthways often fits sideways.
-      </p>
-      <h2>How Much Clearance to Leave</h2>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Situation</th><th>Suggested gap on each side</th></tr></thead>
-          <tbody>
-            <tr><td>Documents in an envelope or folder</td><td>3–5 mm</td></tr>
-            <tr><td>Phone or tablet in a sleeve or case</td><td>2–4 mm</td></tr>
-            <tr><td>Laptop in a padded bag</td><td>5–10 mm</td></tr>
-            <tr><td>Product in a courier box with padding</td><td>15–25 mm</td></tr>
-            <tr><td>Furniture through a doorway</td><td>at least 25 mm</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h2>Measuring the Space Correctly</h2>
-      <ul>
-        <li>Measure the <strong>inside</strong> of boxes and drawers, not the outside: walls can take 3–10 mm.</li>
-        <li>Measure at the narrowest point — drawer runners, hinges and handles often stick out.</li>
-        <li>For bags, measure flat and empty; soft bags lose space when packed.</li>
-        <li>Airline cabin limits include wheels and handles. A common limit in India is 55 × 35 × 25 cm, but always check your airline.</li>
-      </ul>
-      <h2>Frequently Asked Questions</h2>
-        <details class="home-more"><summary>Does the fit checker work in 3D?</summary><div><p>It compares two dimensions at a time. For boxes, check length × width first, then run it again with the height.</p></div></details>
-        <details class="home-more"><summary>What does the rotation check do?</summary><div><p>It tests the item turned by 90°. Many items that seem too long fit once rotated, especially in square-ish spaces.</p></div></details>
-        <details class="home-more"><summary>How do I measure an item without a tape?</summary><div><p>Use the on-screen ruler for small items, or compare with objects of known size such as an A4 sheet (21 × 29.7 cm) or a bank card (8.56 × 5.4 cm).</p></div></details>
-    </div>
-  </section>
-
-  <!-- Footer Nav (Phase A, C) -->
+  <!-- Footer Nav -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-grid">
@@ -158,6 +140,7 @@
         <div class="footer-col">
           <h3>Measurement Guides</h3>
           <ul>
+            <li><a href="/guides/">All Size Guides</a></li>
             <li><a href="/guides/calibrate-online-ruler/">Calibrate Screen Ruler</a></li>
             <li><a href="/guides/shoe-size-chart/">Shoe Size Chart (UK, India, US, EU)</a></li>
             <li><a href="/guides/tv-screen-size/">TV &amp; Screen Sizes in cm</a></li>
@@ -165,6 +148,8 @@
             <li><a href="/guides/paper-sizes/">Paper Sizes Reference</a></li>
             <li><a href="/guides/credit-card-size/">Credit Card Size</a></li>
             <li><a href="/guides/coin-and-note-sizes-india/">Indian Coin &amp; Note Sizes</a></li>
+            <li><a href="/guides/us-coin-sizes/">US Coin Sizes</a></li>
+            <li><a href="/guides/how-to-measure-if-it-fits/">Will It Fit? Guide</a></li>
             <li><a href="/guides/inches-to-cm-chart/">Inches to cm Chart</a></li>
             <li><a href="/guides/everyday-object-sizes/">Everyday Object Sizes</a></li>
             <li><a href="/guides/best-measuring-tools/">Best Measuring Tools</a></li>
@@ -174,6 +159,7 @@
           <h3>Trust & Legal</h3>
           <ul>
             <li><a href="/about/">About Us</a></li>
+            <li><a href="/how-we-check/">How We Check Sizes</a></li>
             <li><a href="/contact/">Contact Us</a></li>
             <li><a href="/privacy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Service</a></li>
@@ -181,8 +167,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 OnlineMeasurer.com &middot; Mezur Game. Hand-made web tools with zero external dependencies.</p>
-        <p>Accurate after calibration with an ISO/IEC 7810 credit card.</p>
+        <p>&copy; 2026 OnlineMeasurer.com. Free size tools, guides and the Mezur game.</p>
+        <p>The ruler is accurate to about half a millimetre after you match it to a bank card.</p>
         <p>As an Amazon Associate I earn from qualifying purchases.</p>
       </div>
     </div>

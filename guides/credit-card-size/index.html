@@ -57,7 +57,7 @@
             "@type": "ListItem",
             "position": 2,
             "name": "Guides",
-            "item": "https://www.onlinemeasurer.com/guides/credit-card-size/"
+            "item": "https://www.onlinemeasurer.com/guides/"
           },
           {
             "@type": "ListItem",
@@ -116,7 +116,7 @@
         <a href="/actual-size/" class="nav-link">Actual Size</a>
         <a href="/fit-checker/" class="nav-link">Fit Checker</a>
         <a href="/play/" class="nav-link">Game</a>
-        <a href="/guides/calibrate-online-ruler/" class="nav-link active" aria-current="page">Guides</a>
+        <a href="/guides/" class="nav-link active">Guides</a>
       </nav>
     </div>
   </header>
@@ -125,7 +125,7 @@
     <header class="article-header">
       <h1>Standard Credit Card Dimensions: ISO/IEC 7810 ID-1 Specification</h1>
       <div class="article-meta">
-        <span>Published: October 2026</span>
+        <span>Updated: December 2026</span>
         <span>&middot;</span>
         <span>Reading Time: 5 mins</span>
         <span>&middot;</span>
@@ -154,20 +154,19 @@
         <li><strong>Height Tolerance Range:</strong> 53.92 mm to 54.03 mm</li>
         <li><strong>Nominal Thickness:</strong> 0.76 mm (0.0300 inches, &plusmn;0.08 mm)</li>
         <li><strong>Corner Fillet Radius:</strong> 3.18 mm (0.1252 inches, or exactly 1/8 inch)</li>
-        <li><strong>Dimensional Aspect Ratio:</strong> 1.5858 (strikingly close to the golden ratio &phi; &approx; 1.618)</li>
+        <li><strong>Dimensional Aspect Ratio:</strong> 1.5858</li>
       </ul>
 
       <h2>Why We Use Credit Cards to Calibrate Our Online Ruler</h2>
       <p>
-        Digital displays do not transmit their physical millimeter width to web browsers. While web browsers have CSS units like <code>1cm</code> or <code>1in</code>, these are based on a fixed, arbitrary default of 96 CSS pixels per inch. On a smartphone display with 420 hardware pixels per inch, an uncalibrated "1 inch" box would draw at less than a third of its actual physical size.
-      </p>
+        Digital displays do not transmit their physical millimeter width to web browsers. While web browsers have CSS units like <code>1cm</code> or <code>1in</code>, these are based on a fixed, arbitrary default of 96 CSS pixels per inch. The browser does not adjust that to your screen, so an uncalibrated "1 inch" box can be drawn clearly smaller or larger than a real inch.</p>
       <p>
         To bridge the gap between digital pixels and the physical universe, a reliable physical reference standard is necessary. The ISO/IEC 7810 ID-1 card is ideal for several reasons:
       </p>
       <ol>
         <li><strong>Global Ubiquity:</strong> Virtually every adult carries a debit card, credit card, national identity card, or driver's license in their pocket. You do not need to hunt for a steel workshop rule to calibrate your phone.</li>
         <li><strong>Rigid Manufacturing Standards:</strong> Unlike cheap plastic rulers or printed paper receipts, payment cards must fit into motorized ATM rollers and chip insertion slots worldwide. If a manufacturer produced a card even 1 mm too wide, it would jam in bank machines. As a result, manufacturing variance is held within tight industrial tolerances (&plusmn;0.12 mm).</li>
-        <li><strong>Wide Geometric Span:</strong> At 85.60 mm in length, a credit card spans hundreds of physical display pixels (for example, approximately 1,350 physical sub-pixels on a flagship smartphone). Spreading the calibration over 85.6 mm dilutes human alignment errors to less than 0.5%, providing superior accuracy compared to calibrating against a tiny 19 mm coin.</li>
+        <li><strong>Wide Geometric Span:</strong> At 85.60 mm in length, a credit card spans hundreds of physical display pixels (for example, approximately 1,350 pixels on a phone with a 400 pixels-per-inch screen). Spreading the calibration over 85.6 mm dilutes human alignment errors to less than 0.5%, providing superior accuracy compared to calibrating against a tiny 19 mm coin.</li>
         <li><strong>Complete User Privacy:</strong> Calibrating an on-screen ruler requires only holding the blank outer plastic edge against the screen glass. No magnetic stripe, NFC antenna, chip, or embossed numbers are scanned, read, or transmitted.</li>
       </ol>
 
@@ -277,6 +276,7 @@
         <div class="footer-col">
           <h3>Measurement Guides</h3>
           <ul>
+            <li><a href="/guides/">All Size Guides</a></li>
             <li><a href="/guides/calibrate-online-ruler/">Calibrate Screen Ruler</a></li>
             <li><a href="/guides/shoe-size-chart/">Shoe Size Chart (UK, India, US, EU)</a></li>
             <li><a href="/guides/tv-screen-size/">TV &amp; Screen Sizes in cm</a></li>
@@ -284,6 +284,8 @@
             <li><a href="/guides/paper-sizes/">Paper Sizes Reference</a></li>
             <li><a href="/guides/credit-card-size/">Credit Card Size</a></li>
             <li><a href="/guides/coin-and-note-sizes-india/">Indian Coin &amp; Note Sizes</a></li>
+            <li><a href="/guides/us-coin-sizes/">US Coin Sizes</a></li>
+            <li><a href="/guides/how-to-measure-if-it-fits/">Will It Fit? Guide</a></li>
             <li><a href="/guides/inches-to-cm-chart/">Inches to cm Chart</a></li>
             <li><a href="/guides/everyday-object-sizes/">Everyday Object Sizes</a></li>
             <li><a href="/guides/best-measuring-tools/">Best Measuring Tools</a></li>
@@ -293,6 +295,7 @@
           <h3>Trust &amp; Legal</h3>
           <ul>
             <li><a href="/about/">About Us</a></li>
+            <li><a href="/how-we-check/">How We Check Sizes</a></li>
             <li><a href="/contact/">Contact Us</a></li>
             <li><a href="/privacy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Service</a></li>
@@ -300,8 +303,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 OnlineMeasurer.com &middot; Mezur Game. Hand-made web tools with zero external dependencies.</p>
-        <p>Accurate after calibration with an ISO/IEC 7810 credit card.</p>
+        <p>&copy; 2026 OnlineMeasurer.com. Free size tools, guides and the Mezur game.</p>
+        <p>The ruler is accurate to about half a millimetre after you match it to a bank card.</p>
         <p>As an Amazon Associate I earn from qualifying purchases.</p>
       </div>
     </div>

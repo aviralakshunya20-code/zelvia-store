@@ -1,5 +1,5 @@
 // sw.js - Service Worker for offline caching (Chapter 9.10)
-const V = 'naapu-v9';
+const V = 'naapu-v10';
 const FILES = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const FILES = [
   './css/base.css',
   './css/components.css',
   './css/screens.css',
+  './css/tools.css',
   './js/config.js',
   './js/strings.js',
   './js/ads.js',

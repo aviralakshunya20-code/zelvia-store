@@ -3,13 +3,15 @@ import * as state from '../state.js';
 import * as router from '../router.js';
 import { fitCheck } from '../fit.js';
 import { toMm, fromMm, fmtMm } from '../units.js';
-import { $, icon, scribble, toast } from '../ui.js';
+import { $, icon, toast } from '../ui.js';
 import { mountRuler } from '../ruler.js';
 import { maxMeasureMm } from '../calib.js';
 import { naapu } from '../chars.js';
 import { SFX, haptic, shake } from '../fx.js';
 import { trackFitCheckUsed } from '../analytics.js';
 import { t } from '../strings.js';
+
+const SIDES = ['Shortest side', 'Middle side', 'Longest side']; // fitCheck sorts sides
 
 router.on('s-fit', render);
 
@@ -18,12 +20,6 @@ function render(){
   const uOpts = ['mm', 'cm', 'm', 'in', 'ft'].map(u => `<option value="${u}">${u}</option>`).join('');
 
   root.innerHTML = `
-    <div class="screen-header">
-      <button class="btn alt" id="ft-back" aria-label="${t('back')}">${icon('back')}</button>
-      <h2 class="h1" style="font-size:26px;">${t('fitTitle')}</h2>
-      <div style="width:48px;"></div>
-    </div>
-    ${scribble(140)}
     <div class="screen-content">
       <!-- Quick Commerce & Travel Presets -->
       <div class="card" style="padding:14px 16px;">
@@ -32,7 +28,10 @@ function render(){
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
           <button type="button" class="chip ft-preset" data-preset="cabin" style="padding:6px 8px; font-size:12px; justify-content:flex-start; text-align:left;">
-            ✈️ Flight Cabin (55×35×25)
+            ✈️ IndiGo cabin (55×35×25)
+          </button>
+          <button type="button" class="chip ft-preset" data-preset="cabin_ai" style="padding:6px 8px; font-size:12px; justify-content:flex-start; text-align:left;">
+            ✈️ Air India cabin (55×40×20)
           </button>
           <button type="button" class="chip ft-preset" data-preset="courier_s" style="padding:6px 8px; font-size:12px; justify-content:flex-start; text-align:left;">
             📦 Courier Box S (20×15×10)
@@ -95,8 +94,6 @@ function render(){
     </div>
   `;
 
-  $('#ft-back', root).onclick = () => { SFX.tap(); router.go('#home'); };
-
   const iL = $('#ft-iL', root), iW = $('#ft-iW', root), iH = $('#ft-iH', root), iU = $('#ft-iU', root);
   const sL = $('#ft-sL', root), sW = $('#ft-sW', root), sH = $('#ft-sH', root), sU = $('#ft-sU', root);
   const gapIn = $('#ft-gap', root), resCard = $('#ft-res', root);
@@ -104,7 +101,8 @@ function render(){
   const inpMap = { iL, iW, iH, sL, sW, sH };
 
   const PRESET_DATA = {
-    cabin: { type: 'space', vals: [55, 35, 25], u: 'cm', gap: 10, label: 'IndiGo / Air India Cabin Bag (55×35×25 cm)' },
+    cabin: { type: 'space', vals: [55, 35, 25], u: 'cm', gap: 0, label: 'IndiGo cabin bag limit (55×35×25 cm)' },
+    cabin_ai: { type: 'space', vals: [55, 40, 20], u: 'cm', gap: 0, label: 'Air India cabin bag limit (55×40×20 cm)' },
     courier_s: { type: 'space', vals: [20, 15, 10], u: 'cm', gap: 15, label: 'Small Courier Box (20×15×10 cm)' },
     courier_m: { type: 'space', vals: [30, 20, 15], u: 'cm', gap: 15, label: 'Medium Courier Box (30×20×15 cm)' },
     laptop_14: { type: 'item', vals: [32, 22, 2], u: 'cm', gap: 10, label: '14" Laptop Body (32×22×2 cm)' },
@@ -156,11 +154,11 @@ function render(){
     if (res.fits) {
       SFX.ok(); haptic('tap');
       listHtml = `<div style="margin-bottom:4px;"><strong>${t('fitSpareTitle')}</strong></div>` +
-        res.spare.map((v, i) => `<div>Dimension ${i+1}: ${fmtMm(v)}</div>`).join('');
+        res.spare.map((v, i) => `<div>${SIDES[i]}: ${fmtMm(v)}</div>`).join('');
     } else {
       SFX.bad(); haptic('bad'); shake(resCard);
       listHtml = `<div style="margin-bottom:4px; color:var(--tomato);"><strong>${t('fitDeficitTitle')}</strong></div>` +
-        res.short.map((v, i) => v > 0 ? `<div>Dimension ${i+1}: -${fmtMm(v)}</div>` : '').join('');
+        res.short.map((v, i) => v > 0 ? `<div>${SIDES[i]}: ${fmtMm(v)}</div>` : '').join('');
     }
 
     resCard.innerHTML = `

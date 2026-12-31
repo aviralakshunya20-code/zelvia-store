@@ -27,3 +27,31 @@
 .actual-obj { flex: none; border: 2px solid var(--ink); background: var(--card); }
 .actual-label { margin-top: 10px; display: flex; flex-direction: column; text-align: center; }
 .actual-label span { color: var(--ink-muted); font-size: 14px; }
+
+/* Daily challenge */
+.daily-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.daily-target { text-align: center; display: flex; flex-direction: column; margin-bottom: 12px; }
+.daily-target b { font-family: var(--font-display); font-size: 40px; line-height: 1.15; color: var(--primary); }
+.daily-stage { max-width: 100%; height: 72px; margin: 0 auto 8px; background: var(--paper2); border: 1px solid var(--border); touch-action: none; cursor: ew-resize; position: relative; }
+.daily-stage.is-vertical { width: 96px; cursor: ns-resize; }
+.daily-bar { background: var(--primary); height: 100%; width: 0; position: relative; }
+.is-vertical .daily-bar { width: 100%; height: 0; }
+.daily-bar i { position: absolute; background: var(--mustard); right: 0; top: 0; bottom: 0; width: 4px; }
+.is-vertical .daily-bar i { left: 0; top: auto; width: auto; height: 4px; }
+.daily-msg { text-align: center; font-weight: 700; margin: 0; color: var(--mustard-dark); }
+.daily-controls { position: sticky; bottom: 0; background: var(--card); padding: 6px 0; }
+.daily-controls .ring-controls { margin: 4px 0; }
+
+/* To-scale figures and link grids inside articles */
+.figure { border: 1px solid var(--border); background: var(--card); padding: 16px; margin: 16px 0 20px; }
+.figure svg { display: block; width: 100%; height: auto; }
+.figure figcaption { font-size: 14px; color: var(--ink-muted); margin-top: 10px; }
+.figure-scroll { overflow-x: auto; }
+.figure-scroll svg { min-width: 500px; }
+.link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; padding: 1px; margin: 12px 0 28px; }
+.link-grid a { outline: 1px solid var(--border); background: var(--card); padding: 14px 16px; color: var(--ink); text-decoration: none; display: block; }
+.link-grid a:hover { background: var(--primary-light); }
+.link-grid b { display: block; color: var(--primary); font-size: 16px; }
+.link-grid span { font-size: 14px; color: var(--ink-muted); }
+
+.article-body a:not(.btn) { color: var(--primary); }

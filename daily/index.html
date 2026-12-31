@@ -25,11 +25,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#4F46E5">
-  <title>Daily Measurement Hunt – Daily Dimension Challenge | OnlineMeasurer</title>
-  <meta name="description" content="One secret measurement target each day, identical for every player worldwide. Estimate the exact millimeter length and build your daily streak.">
+  <title>Daily Measurement Challenge: Draw Today&#x27;s Length by Eye | OnlineMeasurer</title>
+  <meta name="description" content="A free daily size game. Draw one length by eye with no ruler marks, see if you are within 5%, and build a streak. New length every day.">
   <link rel="canonical" href="https://www.onlinemeasurer.com/daily/">
-  <meta property="og:title" content="Daily Measurement Hunt – Daily Dimension Challenge">
-  <meta property="og:description" content="One target length every day. Test your unassisted eye, beat the 10% tolerance window, and preserve your daily streak.">
+  <meta property="og:title" content="Daily Measurement Challenge: Draw Today&#x27;s Length by Eye">
+  <meta property="og:description" content="A free daily size game. Draw one length by eye with no ruler marks, see if you are within 5%, and build a streak. New length every day.">
   <meta property="og:url" content="https://www.onlinemeasurer.com/daily/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.onlinemeasurer.com/assets/icon-512.png">
@@ -40,9 +40,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/tools.css">
   <link rel="stylesheet" href="../css/screens.css">
   <meta name="google-adsense-account" content="ca-pub-4972530077719727">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4972530077719727" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.onlinemeasurer.com/"}, {"@type": "ListItem", "position": 2, "name": "Daily challenge", "item": "https://www.onlinemeasurer.com/daily/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the daily length the same for everyone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The length is chosen from the date, so everyone gets the same one on the same day."}}, {"@type": "Question", "name": "Do I have to calibrate first?", "acceptedAnswer": {"@type": "Answer", "text": "No, but it is fairer if you do. Without calibration the page estimates your screen size, so a centimetre on screen may be a little off."}}, {"@type": "Question", "name": "How many tries do I get?", "acceptedAnswer": {"@type": "Answer", "text": "As many as you like. The page tells you only whether you were too long or too short, not by how much."}}, {"@type": "Question", "name": "What happens if I miss a day?", "acceptedAnswer": {"@type": "Answer", "text": "Your current streak starts again from one the next time you hit the length. Your best streak is kept."}}, {"@type": "Question", "name": "Where is my streak saved?", "acceptedAnswer": {"@type": "Answer", "text": "In your own browser, on your device. There is no account. Clearing your browser data removes it."}}]}]}
+  </script>
 </head>
 <body>
   <!-- Header Nav (Phase A) -->
@@ -58,66 +62,63 @@
         <a href="/actual-size/" class="nav-link">Actual Size</a>
         <a href="/fit-checker/" class="nav-link">Fit Checker</a>
         <a href="/play/" class="nav-link">Game</a>
-        <a href="/guides/calibrate-online-ruler/" class="nav-link">Guides</a>
+        <a href="/guides/" class="nav-link">Guides</a>
       </nav>
     </div>
   </header>
 
-  <div class="content-page" style="padding-bottom:12px;">
-    <header class="article-header" style="text-align:center; margin:12px 0 20px;">
-      <h1>Daily Measurement Hunt – Daily Dimension Challenge</h1>
-      <p style="font-size:20px; line-height:26px; max-width:680px; margin:0 auto;">
-        Every calendar day features a single target millimeter length. Test your unassisted perception and maintain your daily streak without using a physical ruler.
-      </p>
+<main>
+    <header class="content-page article-header" style="text-align:center; margin:12px auto 0; padding-bottom:12px;">
+      <h1>Daily Measurement Challenge</h1>
+      <p class="home-sub">One length a day. Draw it by eye, with no ruler marks to help you.</p>
     </header>
-  </div>
-
-  <!-- Interactive Daily Hunt Area -->
-  <main style="max-width:540px; margin:0 auto; padding:0 16px;">
-    <section id="s-daily"></section>
+    <section id="s-daily" class="content-page" style="max-width:640px; padding-top:0;"></section>
   </main>
 
-  <!-- Detailed Guidance on the Daily Challenge -->
-  <section class="content-page" style="margin-top:28px;">
+  <div class="content-page">
     <div class="article-body">
-      <h2>How Daily Hunt Works</h2>
-      <p>
-        The Daily Hunt is a synchronized puzzle where every player around the globe receives the same secret target dimension for any given calendar date.
-      </p>
-      <ul>
-        <li><strong>One Opportunity:</strong> You have one official attempt each day. Adjust the slider until you believe the visual bar matches the given target length (or vice-versa).</li>
-        <li><strong>Acceptance Window:</strong> A guess within <strong>10%</strong> of the true dimension is considered a successful hit and extends your consecutive daily streak.</li>
-        <li><strong>Daily Streak & Milestones:</strong> Playing on consecutive days builds your streak count. If a full calendar day is missed, the streak resets to zero, though your highest streak record is preserved in your profile.</li>
-        <li><strong>Reset Time:</strong> Daily challenges update automatically at midnight according to your local device date.</li>
-      </ul>
-    </div>
-  </section>
+      <h2>How it works</h2>
+      <ol>
+        <li>The page shows today's length, for example 65 mm.</li>
+        <li>Drag the bar until you think it is that long. There are no marks and no numbers on it.</li>
+        <li>Press <strong>Check Guess</strong>. Within 5% (or 3 mm for short lengths) counts as a hit and adds a day to your streak.</li>
+      </ol>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Today's length</th><th>How close you need to be</th><th>A hit is anything from</th></tr></thead><tbody>
+<tr><td>20 mm (2 cm)</td><td>± 3 mm</td><td>17 to 23 mm</td></tr>
+<tr><td>50 mm (5 cm)</td><td>± 3 mm</td><td>47 to 53 mm</td></tr>
+<tr><td>80 mm (8 cm)</td><td>± 4 mm</td><td>76 to 84 mm</td></tr>
+<tr><td>110 mm (11 cm)</td><td>± 5.5 mm</td><td>104.5 to 115.5 mm</td></tr>
+</tbody></table></div>
 
-  <!-- extra-content -->
-  <section class="content-page" style="margin-top:8px;">
-    <div class="article-body">
-      <h2>How the Daily Challenge Works</h2>
-      <p>
-        Every day there is one secret length, the same for everyone. You draw what you think that length is on screen without any ruler marks, then see how close you were. Your streak grows each day you land within the allowed tolerance.
-      </p>
-      <h2>Why Practise Estimating Lengths?</h2>
-      <p>
-        Being able to judge sizes by eye is surprisingly useful: picking the right box before you post something, guessing whether a sofa fits a wall, or checking a "15 cm" product photo against reality. Like any skill, it improves quickly with short daily practice and feedback.
-      </p>
-      <h2>Tips to Improve</h2>
-      <ul>
-        <li>Learn a few body references: the width of your fingertip (about 1–1.5 cm) and your thumb joint (about 2.5 cm, close to one inch).</li>
-        <li>Remember common objects: a bank card is 8.6 cm long, an A4 sheet is 21 × 29.7 cm, a ₹10 coin is 27 mm across.</li>
-        <li>For longer lengths, picture how many cards would fit end to end.</li>
-      </ul>
-      <h2>Frequently Asked Questions</h2>
-        <details class="home-more"><summary>Is the daily length the same for everyone?</summary><div><p>Yes. The target is chosen from the date, so everyone gets the same challenge on the same day.</p></div></details>
-        <details class="home-more"><summary>Do I need to calibrate first?</summary><div><p>Yes, for a fair result. Calibration makes sure a centimetre on your screen is a real centimetre.</p></div></details>
-        <details class="home-more"><summary>What happens if I miss a day?</summary><div><p>Your current streak resets, but your best streak is kept.</p></div></details>
-    </div>
-  </section>
+      <h2>Lengths worth remembering</h2>
+      <p>You do not need to imagine millimetres. Picture an object you know and compare.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Length</th><th>Same as</th></tr></thead><tbody>
+<tr><td>20 mm</td><td>A ₹1 coin (2019 series) or a CR2032 battery, side to side</td></tr>
+<tr><td>27 mm</td><td>A ₹10 coin (2019 series), side to side</td></tr>
+<tr><td>50 mm</td><td>An AA battery, end to end (50.5 mm)</td></tr>
+<tr><td>54 mm</td><td>The short side of a bank card</td></tr>
+<tr><td>86 mm</td><td>The long side of a bank card</td></tr>
+<tr><td>105 mm</td><td>The short side of an A6 sheet, half the width of A4</td></tr>
+</tbody></table></div>
 
-  <!-- Footer Nav (Phase A, C) -->
+      <h2>Tips that help</h2>
+      <ul>
+        <li><strong>Find your own finger ruler.</strong> Measure the width of your thumb and the length of your top thumb joint once with the <a href="/ruler/mm/">mm ruler</a>. They stay with you everywhere.</li>
+        <li><strong>Split long lengths.</strong> 100 mm is easier as "one bank card and a bit" than as one number.</li>
+        <li><strong>Notice your habit.</strong> If you are usually too long, start a little shorter tomorrow.</li>
+      </ul>
+      <p>Judging size by eye is useful away from the screen as well: choosing a parcel box, checking whether a shelf will take a book, or noticing that a "15 cm" product photo looks wrong.</p>
+      <p>Want more practice? The <a href="/play/">size guessing game</a> has 40 real objects to guess.</p>
+      <h2>Questions people ask</h2>
+<details class="home-more"><summary>Is the daily length the same for everyone?</summary><div><p>Yes. The length is chosen from the date, so everyone gets the same one on the same day.</p></div></details>
+<details class="home-more"><summary>Do I have to calibrate first?</summary><div><p>No, but it is fairer if you do. Without calibration the page estimates your screen size, so a centimetre on screen may be a little off.</p></div></details>
+<details class="home-more"><summary>How many tries do I get?</summary><div><p>As many as you like. The page tells you only whether you were too long or too short, not by how much.</p></div></details>
+<details class="home-more"><summary>What happens if I miss a day?</summary><div><p>Your current streak starts again from one the next time you hit the length. Your best streak is kept.</p></div></details>
+<details class="home-more"><summary>Where is my streak saved?</summary><div><p>In your own browser, on your device. There is no account. Clearing your browser data removes it.</p></div></details>
+    </div>
+  </div>
+
+  <!-- Footer Nav -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-grid">
@@ -135,6 +136,7 @@
         <div class="footer-col">
           <h3>Measurement Guides</h3>
           <ul>
+            <li><a href="/guides/">All Size Guides</a></li>
             <li><a href="/guides/calibrate-online-ruler/">Calibrate Screen Ruler</a></li>
             <li><a href="/guides/shoe-size-chart/">Shoe Size Chart (UK, India, US, EU)</a></li>
             <li><a href="/guides/tv-screen-size/">TV &amp; Screen Sizes in cm</a></li>
@@ -142,6 +144,8 @@
             <li><a href="/guides/paper-sizes/">Paper Sizes Reference</a></li>
             <li><a href="/guides/credit-card-size/">Credit Card Size</a></li>
             <li><a href="/guides/coin-and-note-sizes-india/">Indian Coin &amp; Note Sizes</a></li>
+            <li><a href="/guides/us-coin-sizes/">US Coin Sizes</a></li>
+            <li><a href="/guides/how-to-measure-if-it-fits/">Will It Fit? Guide</a></li>
             <li><a href="/guides/inches-to-cm-chart/">Inches to cm Chart</a></li>
             <li><a href="/guides/everyday-object-sizes/">Everyday Object Sizes</a></li>
             <li><a href="/guides/best-measuring-tools/">Best Measuring Tools</a></li>
@@ -151,6 +155,7 @@
           <h3>Trust & Legal</h3>
           <ul>
             <li><a href="/about/">About Us</a></li>
+            <li><a href="/how-we-check/">How We Check Sizes</a></li>
             <li><a href="/contact/">Contact Us</a></li>
             <li><a href="/privacy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Service</a></li>
@@ -158,8 +163,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 OnlineMeasurer.com &middot; Mezur Game. Hand-made web tools with zero external dependencies.</p>
-        <p>Accurate after calibration with an ISO/IEC 7810 credit card.</p>
+        <p>&copy; 2026 OnlineMeasurer.com. Free size tools, guides and the Mezur game.</p>
+        <p>The ruler is accurate to about half a millimetre after you match it to a bank card.</p>
         <p>As an Amazon Associate I earn from qualifying purchases.</p>
       </div>
     </div>

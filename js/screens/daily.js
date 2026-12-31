@@ -1,110 +1,112 @@
-// js/screens/daily.js - Daily Hunt Screen (Chapter 5.10, 6.8, 9.4)
+// js/screens/daily.js - Daily challenge: draw today's length by eye, with no ruler marks
 import * as state from '../state.js';
 import * as router from '../router.js';
 import { dailyTarget, dailyTolerance, dailyOk, dayKey, keyOffset, applyDailySuccess } from '../daily.js';
 import { fmtMm } from '../units.js';
-import { maxMeasureMm } from '../calib.js';
-import { $, icon, scribble, toast } from '../ui.js';
-import { mountRuler } from '../ruler.js';
-import { naapu } from '../chars.js';
-import { SFX, haptic, confetti, shake } from '../fx.js';
+import { currentScale } from '../calib.js';
+import { $ } from '../ui.js';
+import { SFX, haptic, confetti } from '../fx.js';
 import { trackDailyDone } from '../analytics.js';
 import { t } from '../strings.js';
 
+const STAGE_MM = 125; // longest target is 110 mm
+
 router.on('s-daily', render);
-let rulerInstance = null;
 
 function render(){
   const s = state.get(), root = $('#s-daily');
-  if (!s.calib.pxPerMm) {
-    toast(t('toolCalibNeededTitle'));
-    return router.go('#home');
-  }
+  const now = new Date();
+  const todayKey = dayKey(now), yesterdayKey = keyOffset(now, -1);
+  const targetMm = dailyTarget(now), tolMm = dailyTolerance(targetMm);
+  const done = s.daily.done[todayKey];
 
-  const startTime = new Date();
-  const todayKey = dayKey(startTime), yesterdayKey = keyOffset(startTime, -1);
-  const targetMm = dailyTarget(startTime), tolMm = dailyTolerance(targetMm);
+  const head = `
+    <div class="daily-head">
+      <h2 class="h2">${t('dailyTitle')}</h2>
+      <span class="chip">${t('streak')} ${s.daily.streak}</span>
+    </div>`;
 
-  if (rulerInstance) { rulerInstance.destroy(); rulerInstance = null; }
-
-  if (s.daily.done[todayKey] && s.daily.done[todayKey].ok) {
+  if (done && done.ok) {
     root.innerHTML = `
-      <div class="screen-header">
-        <button class="btn alt" id="d-back" aria-label="${t('back')}">${icon('back')}</button>
-        <h2 class="h1" style="font-size:26px;">${t('dailyTitle')}</h2>
-        <span class="chip">${t('streak')} ${s.daily.streak}</span>
-      </div>
-      ${scribble(120)}
-      <div class="card" style="text-align:center; padding:24px 16px;">
-        <div class="bob-wrap" style="margin-bottom:12px;">${naapu('happy')}</div>
-        <div class="stamp leaf" style="margin-bottom:16px;">${t('dailyAlreadyDone')}</div>
-        <p class="body">${t('dailyStreakSuccess', { streak: s.daily.streak })}</p>
-        <p class="small" style="margin-top:8px;">${t('dailyComeBackTomorrow')}</p>
-      </div>
-    `;
-    $('#d-back', root).onclick = () => { SFX.tap(); router.go('#home'); };
+      ${head}
+      <div class="tool-panel" style="text-align:center;">
+        <div class="stamp leaf" style="margin-bottom:12px;">${t('dailyAlreadyDone')}</div>
+        <div class="result-grid">
+          <div><span>${t('dailyTargetLabel')}</span><b>${fmtMm(targetMm)}</b></div>
+          <div><span>${t('dailyYoursLabel')}</span><b>${fmtMm(done.measuredMm)}</b></div>
+          <div class="result-main"><span>${t('streak')}</span><b>${s.daily.streak}</b></div>
+        </div>
+        <p class="small" style="margin-top:12px;">${t('dailyComeBackTomorrow')}</p>
+      </div>`;
     return;
   }
 
-  const isLandscape = window.innerWidth >= window.innerHeight;
-  const isVertical = !isLandscape;
-  const pxPerMm = s.calib.pxPerMm;
-  const axisPx = isVertical ? window.innerHeight : Math.min(window.innerWidth, 480);
-  const maxMm = Math.min(maxMeasureMm(pxPerMm, axisPx), Math.ceil(targetMm + 30));
+  const { pxPerMm, calibrated } = currentScale();
+  const vertical = root.clientWidth < STAGE_MM * pxPerMm;
+  const stagePx = STAGE_MM * pxPerMm;
+  let mm = 10, tries = 0;
 
   root.innerHTML = `
-    <div class="screen-header">
-      <button class="btn alt" id="d-back" aria-label="${t('back')}">${icon('back')}</button>
-      <h2 class="h1" style="font-size:26px;">${t('dailyTitle')}</h2>
-      <span class="chip">${t('streak')} ${s.daily.streak}</span>
-    </div>
-    ${scribble(120)}
-    <div class="card daily-target-box" id="d-card">
-      <p class="body">${t('dailyTargetMsg')}</p>
-      <div class="bignum" style="margin:8px 0;">${fmtMm(targetMm)}</div>
-      <p class="small">(&plusmn; ${tolMm.toFixed(2)} mm)</p>
-    </div>
-    <div style="text-align:center; margin:8px 0;">
-      <div class="bob-wrap" id="d-char">${naapu('idle')}</div>
-      <p class="body" id="d-msg" style="margin-top:6px;"></p>
-    </div>
-    <div class="ruler-container" id="d-ruler-box"></div>
-    <div style="text-align:center; margin:8px 0;"><div class="bignum" id="d-readout">0.0 mm</div></div>
-    <div class="bottom-bar center">
-      <button class="btn go" id="d-submit" style="width:100%;">${t('dailySubmitBtn')}</button>
-    </div>
-  `;
+    ${head}
+    <div class="tool-panel">
+      ${calibrated ? '' : `<p class="note-warn"><b>Approximate scale.</b> For a fair result, <a href="/ruler/?return=/daily/#calib">calibrate with a bank card</a> first (10 seconds).</p>`}
+      <div class="daily-target">
+        <span>${t('dailyTargetMsg')}</span>
+        <b>${fmtMm(targetMm)}</b>
+        <span class="small">${t('dailyAllowed', { tol: tolMm.toFixed(1) })}</span>
+      </div>
+      <div id="d-stage" class="daily-stage ${vertical ? 'is-vertical' : ''}" tabindex="0" role="slider"
+           aria-label="${t('dailyDragHint')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8"
+           style="${vertical ? 'height' : 'width'}:${stagePx}px">
+        <div id="d-bar" class="daily-bar"><i></i></div>
+      </div>
+      <p class="small" style="text-align:center;">${t('dailyDragHint')}</p>
+      <div class="daily-controls">
+      <p id="d-msg" class="daily-msg" role="status"></p>
+      <div class="ring-controls">
+        <button type="button" class="btn alt" data-step="-1" aria-label="${t('dailyShorter')}">−</button>
+        <button type="button" class="btn go" id="d-submit" style="flex:1;">${t('dailySubmitBtn')}</button>
+        <button type="button" class="btn alt" data-step="1" aria-label="${t('dailyLonger')}">+</button>
+      </div>
+      </div>
+    </div>`;
 
-  $('#d-back', root).onclick = () => { SFX.tap(); router.go('#home'); };
+  const stage = $('#d-stage', root), bar = $('#d-bar', root), msg = $('#d-msg', root);
 
-  const readout = $('#d-readout', root);
-  const charWrap = $('#d-char', root);
-  const msgEl = $('#d-msg', root);
-  const targetCard = $('#d-card', root);
-
-  rulerInstance = mountRuler($('#d-ruler-box', root), {
-    pxPerMm, vertical: isVertical, maxMm,
-    onChange: val => { readout.textContent = val.toFixed(1) + ' mm'; }
+  function set(v){
+    mm = Math.min(STAGE_MM, Math.max(1, Math.round(v * 2) / 2));
+    bar.style[vertical ? 'height' : 'width'] = `${mm * pxPerMm}px`;
+    stage.setAttribute('aria-valuenow', String(Math.round(mm / STAGE_MM * 100)));
+  }
+  const fromPointer = e => {
+    const r = stage.getBoundingClientRect();
+    set((vertical ? e.clientY - r.top : e.clientX - r.left) / pxPerMm);
+  };
+  stage.addEventListener('pointerdown', e => {
+    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+    fromPointer(e);
   });
+  stage.addEventListener('pointermove', e => { if (e.buttons) fromPointer(e); });
+  stage.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); set(mm + d * (e.shiftKey ? 10 : 1)); }
+  });
+  root.querySelectorAll('[data-step]').forEach(b => b.onclick = () => set(mm + Number(b.dataset.step)));
 
   $('#d-submit', root).onclick = () => {
-    const val = rulerInstance ? rulerInstance.get() : 0;
-    if (dailyOk(val, targetMm)){
+    tries++;
+    if (dailyOk(mm, targetMm)) {
       applyDailySuccess(s.daily, todayKey, yesterdayKey);
-      s.daily.done[todayKey] = { measuredMm: val, ok: true };
+      s.daily.done[todayKey] = { measuredMm: mm, ok: true };
       state.save();
-      trackDailyDone(val, s.daily.streak);
+      trackDailyDone(mm, s.daily.streak);
       SFX.great(); haptic('great'); confetti(36);
-      charWrap.innerHTML = naapu('happy');
-      msgEl.textContent = t('dailyStreakSuccess', { streak: s.daily.streak });
-      msgEl.style.color = 'var(--leaf)';
-      setTimeout(render, 1200);
+      render();
     } else {
-      SFX.bad(); haptic('bad'); shake(targetCard);
-      charWrap.innerHTML = naapu('sad');
-      const diff = Math.abs(val - targetMm);
-      msgEl.textContent = t('dailyStreakMiss', { diff: diff.toFixed(1) });
-      msgEl.style.color = 'var(--tomato)';
+      SFX.bad(); haptic('bad');
+      msg.textContent = t(mm > targetMm ? 'dailyTooLong' : 'dailyTooShort', { n: tries });
     }
   };
+
+  set(mm);
 }
